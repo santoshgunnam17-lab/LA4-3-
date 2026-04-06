@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>React Basic Example</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f5f7fa;
+        }
+
+        .gallery-container {
+            width: 80%;
+            margin: auto;
+        }
+
+        .main-image {
+            width: 400px;
+            height: 250px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .main-image:hover {
+            transform: scale(1.05);
+        }
+
+        .thumbnails {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .thumb {
+            width: 100px;
+            height: 70px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .thumb:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function ImageGallery() {
+
+    // Array of images (Dynamic sources)
+    const images = [
+        "food.png",
+        "pizza.png",
+        "drink.png",
+        "burger.png",
+        "biryani.png"
+    ];
+
+    // State for selected image
+    const [selectedImage, setSelectedImage] = React.useState(images[0]);
+
+    return (
+        <div className="gallery-container">
+
+            <h2>Image Gallery</h2>
+
+            {/* Main Preview Image */}
+            <img src={selectedImage} className="main-image" />
+
+            {/* Thumbnails */}
+            <div className="thumbnails">
+                {images.map((img, index) => (
+                    <img 
+                        key={index}
+                        src={img}
+                        className="thumb"
+                        onClick={() => setSelectedImage(img)}
+                    />
+                ))}
+            </div>
+
+        </div>
+    );
+}
+
+// Render to DOM
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<ImageGallery />);
+
+</script>
+
+<!-- Footer -->
+<p><b>Name: G.V S N Santosh<br>Reg no: 24BCT0297</b></p>
+
+</body>
+</html>
